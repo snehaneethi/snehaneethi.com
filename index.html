@@ -105,10 +105,11 @@
   }
   .logo{
     display:flex; align-items:center; gap:11px;
-    font-family:'Fraunces', serif;
+    font-family:'Monotype Corsiva', 'Apple Chancery', 'Comic Sans MS', cursive;
     font-weight:600;
-    font-size:19px;
+    font-size:22px;
     letter-spacing:-0.01em;
+    color:var(--teal);
   }
   .logo svg{width:26px; height:26px; flex-shrink:0;}
   .logo img{width:30px; height:30px; flex-shrink:0; object-fit:contain;}
@@ -409,7 +410,7 @@
     </svg>
     <div class="hero-inner">
       <div class="eyebrow">Custom software, Coimbatore &amp; beyond</div>
-      <h1>Software built with <em>sneha</em>,<br>delivered with <em>neethi</em>.</h1>
+      <h1>Software built with <em>sneham</em>,<br>delivered with <em>neethi</em>.</h1>
       <p class="lead">Snehaneethi Softwares designs and builds custom applications for businesses who need technology they can actually trust — thoughtful in how it's made, honest in how it's priced.</p>
       <div class="hero-actions">
         <a href="#contact" class="btn btn-solid">Start a project</a>
@@ -437,7 +438,7 @@
       <div class="about-grid">
         <div class="reveal">
           <div class="about-name">
-            <b>Sneha</b> — care, affection.<br>
+            <b>Sneham</b> — care, affection.<br>
             <b>Neethi</b> — justice, integrity.<br>
             Together, the name we build under.
           </div>
@@ -574,21 +575,53 @@
             </div>
           </div>
         </div>
-        <form class="reveal" onsubmit="event.preventDefault(); this.reset(); alert('Thanks — we\'ll be in touch shortly.');">
+        <form id="contact-form" class="reveal" action="https://formspree.io/f/mwlebgeo" method="POST">
           <div class="field">
             <label for="name">Name</label>
-            <input id="name" type="text" placeholder="Your name" required>
+            <input id="name" name="name" type="text" placeholder="Your name" required>
           </div>
           <div class="field">
             <label for="email">Email</label>
-            <input id="email" type="email" placeholder="you@company.com" required>
+            <input id="email" name="email" type="email" placeholder="you@company.com" required>
           </div>
           <div class="field">
             <label for="message">Project details</label>
-            <textarea id="message" rows="4" placeholder="What are you looking to build?" required></textarea>
+            <textarea id="message" name="message" rows="4" placeholder="What are you looking to build?" required></textarea>
           </div>
-          <button type="submit" class="btn">Send message</button>
+          <button type="submit" class="btn" id="contact-submit">Send message</button>
+          <p id="contact-status" style="font-size:13px; margin-top:4px; display:none;"></p>
         </form>
+        <script>
+          const contactForm = document.getElementById('contact-form');
+          const contactStatus = document.getElementById('contact-status');
+          const contactSubmit = document.getElementById('contact-submit');
+          contactForm.addEventListener('submit', async function(e){
+            e.preventDefault();
+            contactSubmit.disabled = true;
+            contactSubmit.textContent = 'Sending…';
+            contactStatus.style.display = 'block';
+            try {
+              const res = await fetch(contactForm.action, {
+                method: 'POST',
+                body: new FormData(contactForm),
+                headers: { 'Accept': 'application/json' }
+              });
+              if (res.ok) {
+                contactForm.reset();
+                contactStatus.textContent = "Thanks — we'll be in touch shortly.";
+                contactStatus.style.color = 'rgba(250,246,239,0.85)';
+                contactSubmit.textContent = 'Sent ✓';
+              } else {
+                throw new Error('Submission failed');
+              }
+            } catch (err) {
+              contactStatus.textContent = "Something went wrong — please email snehaneethi@gmail.com directly.";
+              contactStatus.style.color = '#E8A5A5';
+              contactSubmit.disabled = false;
+              contactSubmit.textContent = 'Send message';
+            }
+          });
+        </script>
       </div>
     </div>
   </section>
